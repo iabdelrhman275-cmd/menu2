@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم شاورما ومشـاوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #c5a059; --dark: #080808; --card: #151515; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--dark); color: white; overflow: hidden; }
+        #home {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; position: relative;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2000') center/cover;
+        }
+        .main-logo { font-size: clamp(3rem, 10vw, 6rem); font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+        .btn-enter {
+            margin-top: 30px; padding: 20px 60px; font-size: 1.8rem; background: var(--gold);
+            color: black; border: none; font-weight: 900; cursor: pointer;
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        }
+        #menu { display: none; padding: 50px 20px; background: var(--dark); min-height: 100vh; overflow-y: auto; }
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: auto; }
+        .box { background: var(--card); border: 1px solid #333; border-radius: 15px; padding: 20px; border-right: 5px solid var(--gold); }
+        .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #222; }
+        .price { color: var(--gold); font-weight: bold; }
+        .back-btn { position: fixed; bottom: 20px; left: 20px; background: var(--gold); color: black; padding: 15px; border-radius: 50%; cursor: pointer; z-index: 1000; display: none; }
+    </style>
+</head>
+<body>
+    <div id="home">
+        <h1 class="main-logo">مطعم شاورما ومشـاوي</h1>
+        <p style="font-size: 1.4rem; color: #ccc;">أفخم المأكولات والمشويات</p>
+        <button class="btn-enter" onclick="openMenu()">قائمة الطعام</button>
+        <div style="margin-top: 40px;"><a href="tel:037555102" style="font-size: 2rem; color: var(--gold); text-decoration: none; font-weight: 900;">037555102</a></div>
+    </div>
+    <div id="menu">
+        <h1 style="text-align: center; color: var(--gold); margin-bottom: 40px; font-size: 3rem;">قائمة الطعام الملكية</h1>
+        <div class="cat-grid">
+            <div class="box">
+                <h2>المشويات 🔥</h2>
+                <div class="row"><span>مجبوس لحم</span><span class="price">45 AED</span></div>
+                <div class="row"><span>مجبوس دجاج</span><span class="price">35 AED</span></div>
+                <div class="row"><span>مشاوي مشكل كبير</span><span class="price">115 AED</span></div>
+                <div class="row"><span>ريش غنم</span><span class="price">55 AED</span></div>
+            </div>
+            <div class="box">
+                <h2>الشاورما 🥙</h2>
+                <div class="row"><span>شاورما دجاج صاروخ</span><span class="price">15 AED</span></div>
+                <div class="row"><span>شاورما لحم عربي</span><span class="price">22 AED</span></div>
+                <div class="row"><span>ساندوتش كفتة</span><span class="price">12 AED</span></div>
+            </div>
+            <div class="box">
+                <h2>المقبلات 🥗</h2>
+                <div class="row"><span>حمص باللحمة</span><span class="price">22 AED</span></div>
+                <div class="row"><span>تبولة / فتوش</span><span class="price">15 AED</span></div>
+                <div class="row"><span>ورق عنب</span><span class="price">18 AED</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="back-btn" id="backBtn" onclick="closeMenu()">عودة</div>
+    <script>
+        function openMenu() { document.getElementById('home').style.display = 'none'; document.getElementById('menu').style.display = 'block'; document.getElementById('backBtn').style.display = 'block'; }
+        function closeMenu() { document.getElementById('home').style.display = 'flex'; document.getElementById('menu').style.display = 'none'; document.getElementById('backBtn').style.display = 'none'; }
+    </script>
+</body>
+</html>
